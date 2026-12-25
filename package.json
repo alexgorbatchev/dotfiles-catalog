@@ -13,9 +13,9 @@
     "fix": "oxlint --fix scripts && bun run fmt"
   },
   "devDependencies": {
-    "@types/bun": "1.4.2",
-    "oxfmt": "0.68.0",
-    "oxlint": "1.83.0",
-    "typescript": "7.1.0-beta"
+    "@types/bun": "1.5.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.99.0",
+    "typescript": "7.1.2"
   }
 }
