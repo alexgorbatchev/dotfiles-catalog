@@ -6,12 +6,7 @@ interface TypecheckResult {
   stderr: string;
 }
 
-export async function typecheckCatalog(
-  rootPath: string,
-  sdkPath: string,
-  compilerPath: string,
-  files: string[],
-): Promise<TypecheckResult> {
+export async function typecheckCatalog(rootPath: string, sdkPath: string, files: string[]): Promise<TypecheckResult> {
   const indexPath = join(sdkPath, "index.d.ts");
   const globalsPath = join(sdkPath, "globals.d.ts");
   if (!(await Bun.file(indexPath).exists()) || !(await Bun.file(globalsPath).exists())) {
@@ -40,7 +35,7 @@ export async function typecheckCatalog(
       2,
     ),
   );
-  const compiler = Bun.spawn([compilerPath, "--project", configPath, "--pretty", "false"], {
+  const compiler = Bun.spawn([process.execPath, "check", "--no-script", "--project", configPath, "--no-pretty"], {
     cwd: rootPath,
     stdout: "pipe",
     stderr: "pipe",

@@ -53,4 +53,4 @@ jobs:
           go run scripts/build/main.go --assets-only
 
       - name: Check catalog
-        run: bun check
+        run: bun run check

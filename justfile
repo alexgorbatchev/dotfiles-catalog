@@ -1,7 +1,7 @@
 default: check
 
 check:
-    bun check
+    bun run check
 
 fmt:
     bun run fmt

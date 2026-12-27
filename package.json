@@ -6,16 +6,14 @@
     "check": "bun run fmt:check && bun run lint && bun run typecheck && bun run test && bun run validate",
     "validate": "bun scripts/checkCatalog.ts",
     "test": "bash scripts/test-run.sh bun test --coverage scripts",
-    "typecheck": "tsc --project tsconfig.json",
-    "lint": "oxlint --deny-warnings scripts",
-    "fmt": "oxfmt --write .",
-    "fmt:check": "oxfmt --check .",
-    "fix": "oxlint --fix scripts && bun run fmt"
+    "typecheck": "bun check --no-script --project tsconfig.json",
+    "lint": "bun lint --no-script --deny-warnings scripts",
+    "fmt": "bun fmt --no-script .",
+    "fmt:check": "bun fmt --no-script --check .",
+    "fix": "bun lint --no-script --fix scripts && bun run fmt"
   },
   "devDependencies": {
-    "@types/bun": "1.5.0",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.99.0",
-    "typescript": "7.1.2"
-  }
+    "@types/bun": "1.5.0"
+  },
+  "packageManager": "bun@1.5.0"
 }

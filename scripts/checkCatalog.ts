@@ -5,12 +5,7 @@ import { validateLayout } from "./validateLayout";
 try {
   const files = await validateLayout(resolve("tools"));
   console.log(`Catalog layout valid; checking ${files.length} TypeScript files`);
-  const result = await typecheckCatalog(
-    process.cwd(),
-    resolve(".tmp/installer/.dist"),
-    resolve("node_modules/.bin/tsc"),
-    files,
-  );
+  const result = await typecheckCatalog(process.cwd(), resolve(".tmp/installer/.dist"), files);
   process.stdout.write(result.stdout);
   process.stderr.write(result.stderr);
   process.exitCode = result.exitCode;

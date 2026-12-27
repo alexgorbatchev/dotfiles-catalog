@@ -41,7 +41,7 @@ The repository defaults to `https://github.com/alexgorbatchev/dotfiles-catalog`.
 
 # Development
 
-For catalog development, run `just setup` to install the locked validation dependencies and prepare the pinned installer SDK. Repeated setup reuses a clean SDK checkout at the pinned revision. Run `just run` to validate definitions and `just check` for all catalog checks.
+For catalog development, which needs Bun 1.5.0 or newer, run `just setup` to install the locked validation dependencies and prepare the pinned installer SDK. Repeated setup reuses a clean SDK checkout at the pinned revision. Run `just run` to validate definitions and `just check` for all catalog checks.
 
 # License
 

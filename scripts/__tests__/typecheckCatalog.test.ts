@@ -4,7 +4,6 @@ import { typecheckCatalog } from "../typecheckCatalog";
 import { factory_testDirectory } from "./fixtures";
 
 const sdkPath = resolve(".tmp/installer/.dist");
-const compilerPath = resolve("node_modules/.bin/tsc");
 let rootPath: string;
 
 beforeEach(() => {
@@ -20,10 +19,10 @@ test("typechecks a definition against the real SDK without executing it", async 
       'throw new Error("definitions must not execute during typechecking");',
     ].join("\n"),
   );
-  expect(await typecheckCatalog(rootPath, sdkPath, compilerPath, ["x/_/x/tool.ts"])).toEqual({
+  expect(await typecheckCatalog(rootPath, sdkPath, ["x/_/x/tool.ts"])).toEqual({
     exitCode: 0,
     stdout: "",
-    stderr: "",
+    stderr: expect.stringContaining("No type errors in 1 file"),
   });
 });
 
@@ -38,7 +37,7 @@ test.each([
   ],
   [
     'export default Bun.file("bad");',
-    "tools/x/_/x/tool.ts(1,16): error TS2868: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun` and then add 'bun' to the types field in your tsconfig.\n",
+    "tools/x/_/x/tool.ts(1,16): error TS2868: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `bun add -d @types/bun` and then add 'bun' to the types field in your tsconfig.\n",
   ],
   [
     "export default process.platform;",
@@ -46,22 +45,22 @@ test.each([
   ],
 ])("rejects invalid types and unavailable runtime APIs: %s", async (source, stdout) => {
   await Bun.write(`${rootPath}/tools/x/_/x/tool.ts`, source);
-  const result = await typecheckCatalog(rootPath, sdkPath, compilerPath, ["x/_/x/tool.ts"]);
-  expect(result).toEqual({ exitCode: 2, stdout, stderr: "" });
+  const result = await typecheckCatalog(rootPath, sdkPath, ["x/_/x/tool.ts"]);
+  expect(result).toEqual({ exitCode: 1, stdout, stderr: expect.stringContaining("Found 1 error") });
 });
 
 test("includes companion TypeScript files in the compiler program", async () => {
   await Bun.write(`${rootPath}/tools/x/_/x/tool.ts`, "export default 1;");
   await Bun.write(`${rootPath}/tools/x/_/x/helper.ts`, 'export const value: number = "bad";');
-  const result = await typecheckCatalog(rootPath, sdkPath, compilerPath, ["x/_/x/helper.ts", "x/_/x/tool.ts"]);
-  expect(result.exitCode).toBe(2);
+  const result = await typecheckCatalog(rootPath, sdkPath, ["x/_/x/helper.ts", "x/_/x/tool.ts"]);
+  expect(result.exitCode).toBe(1);
   expect(result.stdout).toBe(
     "tools/x/_/x/helper.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.\n",
   );
 });
 
 test("fails when canonical SDK declarations are missing", async () => {
-  expect(await typecheckCatalog(rootPath, rootPath, compilerPath, []).catch((error: Error) => error.message)).toBe(
+  expect(await typecheckCatalog(rootPath, rootPath, []).catch((error: Error) => error.message)).toBe(
     `SDK declarations are missing at ${rootPath}; prepare the pinned installer SDK first`,
   );
 });
