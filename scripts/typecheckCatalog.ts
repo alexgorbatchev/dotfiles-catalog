@@ -37,6 +37,8 @@ export async function typecheckCatalog(rootPath: string, sdkPath: string, files:
   );
   const compiler = Bun.spawn([process.execPath, "check", "--no-script", "--project", configPath, "--no-pretty"], {
     cwd: rootPath,
+    // Under GitHub Actions, bun check appends annotation lines to the diagnostics on stdout.
+    env: { ...process.env, GITHUB_ACTIONS: undefined },
     stdout: "pipe",
     stderr: "pipe",
   });
